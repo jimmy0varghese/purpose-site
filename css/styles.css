@@ -228,6 +228,25 @@ section { position: relative; }
   height: var(--stroke-hairline); background: #fff; transform: scaleX(0); transform-origin: left;
 }
 
+@media (max-width: 720px) {
+  .hero-can { width: min(32vw, 190px); }
+
+  /* "Made from the Amazon — Made in Amsterdam" doesn't fit on one line at
+     phone width without running off both edges, so it stacks instead: one
+     label per line with a short vertical rule between them, in place of
+     the single horizontal line that joins them side by side on desktop. */
+  .hero-duality {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; height: auto; font-size: 13px;
+  }
+  .hero-duality .seg { position: static; margin-top: 0; text-align: center; }
+  .hero-duality .rule {
+    position: static; left: auto; right: auto; top: auto; margin-top: 0;
+    width: var(--stroke-hairline); height: 16px;
+    transform: scaleY(0); transform-origin: top;
+  }
+}
+
 /* Just a bobbing arrow now, no "Scroll" label — sits toward the very
    bottom of the hero, below the duality line above it. */
 .hero-scrollcue {

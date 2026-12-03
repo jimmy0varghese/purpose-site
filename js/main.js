@@ -49,6 +49,7 @@
   var dualityLeft = document.getElementById("dualityLeft");
   var dualityRight = document.getElementById("dualityRight");
   var dissolveImg = document.getElementById("ppDissolveImg");
+  var dualityStackedMQ = window.matchMedia("(max-width: 720px)");
 
   function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 
@@ -95,7 +96,7 @@
     var tagline = clamp01((scrolled - 0.45) / 0.25);
     heroDuality.style.opacity = tagline;
     heroDuality.style.transform = "translateY(" + (10 - tagline * 10) + "px)";
-    dualityRule.style.transform = "scaleX(" + tagline + ")";
+    dualityRule.style.transform = (dualityStackedMQ.matches ? "scaleY(" : "scaleX(") + tagline + ")";
   }
 
   if (!reduceMotion) {
