@@ -1,0 +1,865 @@
+/* Purpose — site styles. Built on the Purpose design system (tokens + components). */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--ground);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+section { position: relative; }
+
+/* ---------- Grain + custom cursor ---------- */
+.grain {
+  position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+  opacity: .05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.cursor-dot {
+  position: fixed; top: 0; left: 0; width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; mix-blend-mode: difference; pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width var(--dur-step) var(--ease-snap), height var(--dur-step) var(--ease-snap), opacity var(--dur-step);
+  opacity: 0;
+}
+.cursor-dot.on { opacity: 1; }
+.cursor-dot.hover { width: 44px; height: 44px; }
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot { display: none; }
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--space-8);
+}
+@media (max-width: 720px) {
+  .container { padding: 0 var(--space-4); }
+}
+
+/* ---------- Headline (display italic) ---------- */
+.headline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--ink);
+}
+.h-xxl { font-size: clamp(48px, 9vw, 150px); line-height: .86; letter-spacing: -.03em; }
+.h-xl  { font-size: clamp(36px, 6vw, 96px); line-height: .88; letter-spacing: -.03em; }
+.h-l   { font-size: clamp(30px, 4.2vw, 64px); line-height: .92; letter-spacing: -.025em; }
+.h-m   { font-size: clamp(22px, 2.6vw, 40px); line-height: .95; letter-spacing: -.02em; }
+
+.eyebrow {
+  font: 500 12px/1.3 var(--font-sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: inline-block;
+  margin-bottom: var(--space-4);
+}
+
+.body-l { font-size: 19px; line-height: 1.4; }
+.body   { font-size: 16px; line-height: 1.6; color: var(--ink-muted); }
+
+/* ---------- Wordmark ---------- */
+.wordmark { display: block; height: 28px; width: auto; }
+.wordmark-ink { filter: none; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-6) var(--space-8);
+  transition: background var(--dur-step) var(--ease-snap), padding var(--dur-step) var(--ease-snap), box-shadow var(--dur-step);
+  mix-blend-mode: normal;
+}
+.nav img.wordmark { height: 24px; transition: filter var(--dur-step); }
+.nav.on-dark img.wordmark { filter: invert(1) brightness(2); }
+.nav.solid {
+  background: var(--paper-white);
+  padding-top: var(--space-4); padding-bottom: var(--space-4);
+  border-bottom: var(--stroke-hairline) solid rgba(0,0,0,.08);
+}
+.nav.solid img.wordmark { filter: none; }
+.nav-links { display: flex; gap: var(--space-8); list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+  text-decoration: none; font: 500 13px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase;
+  color: inherit; opacity: .85; transition: opacity var(--dur-snap);
+}
+.nav-links a:hover { opacity: 1; }
+.nav.on-dark .nav-links a { color: #fff; }
+.nav-right { display: flex; align-items: center; gap: var(--space-5, 20px); }
+/* Filled brand-accent pill, not a plain text link like the rest of the nav —
+   the one action in the nav bar people should actually take. Its own fixed
+   fill means it reads the same whether the nav is transparent-over-hero
+   (.on-dark) or solid-on-scroll, so it needs no per-state color override. */
+.nav-shop {
+  display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+  padding: 9px 16px 8px; border-radius: 999px;
+  background: var(--purpose-green); color: var(--ink-black);
+  font: 600 12px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase;
+  transition: background var(--dur-snap), color var(--dur-snap);
+}
+.nav-shop:hover { background: var(--ink-black); color: var(--purpose-green); }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav-toggle span { display: block; width: 24px; height: 2px; background: currentColor; margin: 5px 0; }
+.nav.on-dark .nav-toggle { color: #fff; }
+.nav.solid .nav-toggle { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .nav-links.mobile-open {
+    display: flex !important;
+    flex-direction: column;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: #fff;
+    padding: var(--space-6) var(--space-8);
+    gap: var(--space-5, 20px);
+  }
+  .nav-links.mobile-open a { color: var(--ink-black) !important; }
+  .nav-shop { padding: 8px 13px 7px; font-size: 11px; }
+}
+
+/* ---------- Button ---------- */
+.btn {
+  font: 500 13px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase;
+  border-radius: var(--radius-glyph); padding: 15px 22px; cursor: pointer;
+  border: var(--stroke-hairline) solid currentColor; display: inline-flex; align-items: center; gap: var(--space-2);
+  text-decoration: none;
+  transition: transform var(--dur-snap) var(--ease-snap), background var(--dur-snap), color var(--dur-snap);
+  background: transparent;
+}
+.btn-solid { background: var(--ink-black); color: #fff; border-color: var(--ink-black); }
+.btn-solid:hover { background: var(--purpose-green); color: #000; border-color: var(--purpose-green); }
+.btn-line { color: #fff; }
+.btn-line:hover { background: #fff; color: #000; }
+.btn .arrow { transition: transform var(--dur-step) var(--ease-pour); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* =========================================================
+   HERO — floating can, Amazon -> Amsterdam scroll rotation
+   ========================================================= */
+.hero-pin {
+  height: 420vh; /* scroll runway for the pinned sequence */
+  position: relative;
+}
+.hero-stage {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  background: #04140a;
+}
+/* Two swappable background plates: set data-img (and optionally data-label)
+   on .hero-layer in the HTML to use a different image pair — nothing in this
+   CSS or in js/main.js needs to change.
+
+   The transition is a noise dissolve, not a spin and not a flat crossfade:
+   plate B is masked by #pp-dissolve-mask (a static grain texture); the
+   mask's own brightness/contrast is nudged by js/main.js as you scroll (see
+   the comment by the SVG defs in index.html for why it's a CSS filter
+   function and not a custom SVG filter primitive), sweeping a threshold
+   across that grain so B appears over A in uneven, organic patches — like
+   paper catching unevenly in different places at once — never a wipe, a
+   spin, or a flat fade. Because neither plate rotates or scales up to cover
+   a rotation, they sit almost at their native size: the small Ken Burns
+   drift on .hero-layer-bg is the only zoom, so the source art is never
+   blown up into visible pixels. */
+.hero-layer {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  will-change: filter;
+}
+.hero-layer-bg {
+  position: absolute; inset: -3%;
+  background-size: cover; background-position: center;
+  animation: pp-kenburns 26s ease-in-out infinite alternate;
+}
+.hero-layer-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.08) 45%, rgba(0,0,0,.6) 100%);
+}
+@keyframes pp-kenburns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to   { transform: scale(1.03) translate3d(-1%, -0.6%, 0); }
+}
+.hero-layer.layer-a { z-index: 1; }
+.hero-layer.layer-b {
+  z-index: 2;
+  mask: url(#pp-dissolve-mask);
+  -webkit-mask: url(#pp-dissolve-mask);
+}
+
+.hero-can {
+  position: absolute; left: 50%; top: 47%;
+  width: min(22vw, 240px);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 40px 60px rgba(0,0,0,.45));
+  will-change: transform;
+  z-index: 5;
+}
+.hero-can img { width: 100%; }
+
+/* The "Made from X — Made in Y" line always sits below the can, never on
+   it — now at the lower position the scroll cue used to hold, since the
+   cue itself has moved down to a plain arrow near the very bottom edge. */
+/* The two labels differ in length ("Made from the Amazon" vs "Made in
+   Amsterdam"), so centering this as one flex row (its old layout) put the
+   rule off true center — not lined up with the scroll arrow below, which
+   sits at a fixed left:50%. Each piece is now absolutely positioned off
+   that same 50% mark instead, so the rule's own center always lands
+   exactly on it regardless of label width. */
+.hero-duality {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--space-8) + 0.5cm); z-index: 7;
+  height: 24px;
+  font: 500 16px/1.3 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: #fff;
+  opacity: 0; will-change: opacity, transform;
+}
+.hero-duality .seg { position: absolute; top: 50%; margin-top: -11px; white-space: nowrap; }
+#dualityLeft { right: calc(50% + 45px + var(--space-4)); text-align: right; }
+#dualityRight { left: calc(50% + 45px + var(--space-4)); text-align: left; }
+.hero-duality .rule {
+  position: absolute; left: calc(50% - 45px - var(--space-4)); right: calc(50% - 45px - var(--space-4)); top: 50%; margin-top: -0.5px;
+  height: var(--stroke-hairline); background: #fff; transform: scaleX(0); transform-origin: left;
+}
+
+/* Just a bobbing arrow now, no "Scroll" label — sits toward the very
+   bottom of the hero, below the duality line above it. */
+.hero-scrollcue {
+  position: absolute; bottom: var(--space-4); left: 50%; transform: translateX(-50%); z-index: 7;
+  color: rgba(255,255,255,.7); display: flex; align-items: center; justify-content: center;
+}
+.hero-scrollcue-arrow { animation: pp-cue 1.6s ease-in-out infinite; }
+@keyframes pp-cue { 0%,100% { transform: translateY(0); opacity: .45; } 50% { transform: translateY(7px); opacity: 1; } }
+
+/* =========================================================
+   Impact / funding ticker
+   ========================================================= */
+/* .theme-night (tokens.css) flips --ink/--ink-muted/--rule to white/light
+   tones, which is what actually recolors the headline, eyebrow, body copy
+   and ticker numbers below (none of them hardcode black). The photo is
+   full bleed (top, left and right) with the copy sitting small, over it,
+   near the bottom — the image carries the section, the text is a caption
+   on top of it rather than a column competing for space beside it. */
+.impact { padding: 0; background: var(--ink-black); }
+.impact__hero { position: relative; height: clamp(420px, 70vh, 760px); overflow: hidden; }
+.impact__hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.impact__hero-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.65) 32%, rgba(0,0,0,.22) 60%, rgba(0,0,0,0) 100%);
+}
+/* Headline+lede and the three stats both live in this one bottom-anchored
+   row now (copy on the left, stats on the right) instead of two
+   independently-positioned blocks — the gradient above is strong enough
+   across this whole band to keep both legible over the photo. */
+.impact__hero-bottom {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8);
+  padding: 0 max(var(--space-8), env(safe-area-inset-right, 0px)) var(--space-10, 48px) max(var(--space-8), env(safe-area-inset-left, 0px));
+}
+.impact__hero-copy { flex: 1 1 auto; min-width: 0; order: 1; }
+.impact__hero-copy .headline { max-width: 440px; }
+.impact__hero-copy .body { max-width: 38ch; margin-top: var(--space-4); font-size: clamp(16px, 1.3vw, 18px); }
+
+.impact__hero-stats {
+  flex: 0 0 auto; order: 2;
+  display: flex; flex-direction: column; gap: var(--space-6, 24px);
+  text-align: right; max-width: 260px;
+}
+.impact__hero-stat .num {
+  font-family: var(--font-display); font-style: italic; font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1; color: #fff; white-space: nowrap;
+}
+.impact__hero-stat .label {
+  margin-top: var(--space-2, 8px); font: 500 12px/1.35 var(--font-sans); letter-spacing: .05em;
+  text-transform: uppercase; color: rgba(255,255,255,.78);
+}
+
+@media (max-width: 860px) {
+  .impact__hero { height: clamp(520px, 96vh, 780px); }
+  /* Stats stack above the headline instead of beside it — order flips so
+     DOM order (copy, then stats) still reads stats-first in the column.
+     The gradient's dark band is deepened and pushed higher here so the
+     larger mobile type stays legible over whatever the photo is doing. */
+  .impact__hero-scrim { background: linear-gradient(0deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.82) 45%, rgba(0,0,0,.4) 75%, rgba(0,0,0,0) 100%); }
+  .impact__hero-bottom { flex-direction: column; align-items: flex-start; gap: var(--space-6); padding-bottom: var(--space-8); }
+  .impact__hero-copy { order: 2; }
+  .impact__hero-copy .body { font-size: 17px; }
+  .impact__hero-stats { order: 1; text-align: left; max-width: none; flex-direction: row; flex-wrap: wrap; gap: var(--space-6, 24px) var(--space-6); }
+  .impact__hero-stat { flex: 0 0 auto; }
+  .impact__hero-stat .num { font-size: 30px; }
+  .impact__hero-stat .label { font-size: 12px; }
+  .impact__hero-copy .headline { max-width: 320px; }
+}
+
+/* =========================================================
+   Micrographics — small reusable marks used throughout the page: a pill
+   tag, a superscript footnote mark, and a live "chapter" readout fixed to
+   the corner of the viewport (Obys-style persistent micro-label, not tied
+   to any one section). Deliberately restrained: these decorate real
+   information (a status, a reference, where you are on the page) rather
+   than standing in for content of their own.
+   ========================================================= */
+.mg-tag {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  font: 600 10px/1 var(--font-sans); letter-spacing: .1em; text-transform: uppercase;
+  border: var(--stroke-hairline) solid currentColor; border-radius: 999px;
+  padding: 6px 11px 5px;
+}
+.mg-foot { font-size: .62em; vertical-align: super; opacity: .55; margin-left: 1px; }
+.mg-chapter {
+  position: fixed; left: var(--space-4); bottom: var(--space-4); z-index: 50;
+  font: 500 11px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink); opacity: 0; transition: opacity var(--dur-step), color var(--dur-step);
+  pointer-events: none; mix-blend-mode: difference;
+}
+.mg-chapter.on { opacity: .65; }
+@media (max-width: 720px) { .mg-chapter { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mg-chapter { transition: none; } }
+
+/* =========================================================
+   The Drink — no product photo, no scroll-jack: the case is made in type.
+   A single wide column of oversized display type (one word picked out in
+   outline rather than fill — the Obys-style move of varying a headline's
+   own treatment rather than its size alone), then the five facts that used
+   to reveal themselves as a tree grew, now standing as their own editorial
+   list with a giant pale index numeral behind each row (drinkAttrs in
+   js/main.js only adds the hover/focus-live state — the copy itself is
+   always visible, nothing is gated behind a click, per "should be read by
+   people").
+   ========================================================= */
+.drink { padding: 14vh 0 10vh; background: var(--paper-white); overflow: hidden; }
+.drink__head { max-width: 920px; }
+.drink__head .headline { margin-top: var(--space-2); }
+.drink__lede { max-width: 50ch; margin-top: var(--space-6); color: var(--ink-muted); font-size: 20px; }
+
+/* Facts list, redesigned without the background numeral: each row is a
+   quiet label/value pair set against its note, divided by a hairline rule
+   and a single vertical divider between the two columns — the structure
+   itself (not a decorative numeral) carries the rhythm now. */
+.drink-attrs { margin-top: var(--space-16); border-top: var(--stroke-hairline) solid rgba(0,0,0,.14); }
+.drink-attr {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-10, 40px); align-items: baseline;
+  padding: var(--space-7, 28px) 0; border-bottom: var(--stroke-hairline) solid rgba(0,0,0,.14);
+  position: relative;
+}
+.drink-attr::before {
+  content: ""; position: absolute; left: calc(50% - .5px); top: var(--space-7, 28px); bottom: var(--space-7, 28px);
+  width: 1px; background: rgba(0,0,0,.16);
+}
+.drink-attr-label {
+  font: 600 12px/1.3 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted);
+}
+.drink-attr-value {
+  display: block; margin-top: var(--space-2);
+  font-family: var(--font-display); font-style: italic; font-weight: 400;
+  font-size: clamp(22px, 2.6vw, 34px); line-height: 1.1;
+}
+.drink-attr-note {
+  max-width: 44ch; margin: 0; color: var(--ink-muted); font-size: 15px; line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .drink { padding: var(--space-16) 0; }
+  .drink-attr { grid-template-columns: 1fr; row-gap: var(--space-2); padding: var(--space-6) 0; }
+  .drink-attr::before { display: none; }
+}
+
+/* =========================================================
+   Funds Raised — the photo bleeds to the top, left and bottom edges of
+   the viewport (only the copy column keeps the page's normal right-hand
+   margin), rather than sitting in a padded, centered frame: the one
+   full-bleed moment on an otherwise evenly-padded page, reserved for the
+   one photo that's doing the most direct emotional work. Deliberately
+   short on copy (one sentence, one stat you can click through to
+   Treesistance) — the scale of the image is the statement. The one
+   motion left is a slow parallax drift on the photo.
+   ========================================================= */
+.raised { padding: 0; }
+.raised-grid {
+  display: grid; grid-template-columns: minmax(0, 56%) minmax(0, 44%);
+  align-items: stretch; min-height: 92vh;
+}
+
+.raised-photo { position: relative; margin: 0; height: 100%; }
+.raised-photo-frame { position: relative; height: 100%; overflow: hidden; }
+.raised-photo-frame img {
+  position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover;
+  will-change: transform;
+}
+.raised-photo-caption {
+  position: absolute; left: var(--space-6); bottom: var(--space-6); z-index: 2; margin: 0;
+  font: italic 400 13px/1.4 var(--font-display); color: #fff;
+  text-shadow: 0 1px 10px rgba(0,0,0,.5);
+}
+
+.raised-copy {
+  text-align: left; display: flex; flex-direction: column; justify-content: center;
+  padding: var(--space-16) max(var(--space-8), env(safe-area-inset-right, 0px)) var(--space-16) var(--space-10, 48px);
+}
+.raised-statement {
+  font: 400 clamp(21px, 2.3vw, 28px)/1.4 var(--font-sans); max-width: 30ch; margin: 0; color: var(--ink);
+}
+
+/* The donation figure is the one interactive element in an otherwise plain
+   section, so it gets the one piece of "added graphic" here: a hairline-
+   bordered stat card (not just a bigger number) that makes it read as a
+   button, not a label — row on hover (arrow nudges right, border solidifies)
+   so the link affordance is obvious before the click, not just on it. The
+   number itself keeps the same display-italic / tabular-nums convention as
+   the Impact section's ticker figures (.ticker-figure .num). */
+.raised-figure {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-6);
+  margin-top: var(--space-6); padding: var(--space-4) var(--space-6);
+  border: var(--stroke-hairline) solid rgba(0,0,0,.3);
+  text-decoration: none; color: inherit;
+  transition: border-color var(--dur-step) var(--ease-snap), background var(--dur-step) var(--ease-snap);
+}
+.raised-figure:hover { border-color: var(--ink-black); background: rgba(0,0,0,.04); }
+.raised-num {
+  display: block; font-family: var(--font-display); font-style: italic; font-weight: 400;
+  font-size: clamp(34px, 4vw, 56px); line-height: 1; font-variant-numeric: tabular-nums;
+}
+.raised-sym { font-size: .6em; vertical-align: top; opacity: .7; margin-right: .06em; }
+.raised-figure-meta { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); text-align: right; flex: none; }
+.raised-figure-label {
+  display: block; font: 500 12px/1.3 var(--font-sans);
+  letter-spacing: .08em; text-transform: uppercase; color: rgba(0,0,0,.6);
+}
+.raised-figure-link-hint {
+  display: inline-flex; align-items: center; gap: 5px; font: 500 12px/1.3 var(--font-sans);
+  letter-spacing: .04em; color: var(--ink-black);
+}
+.raised-figure-link-hint .link-arrow { display: inline-block; transition: transform var(--dur-step) var(--ease-pour); }
+.raised-figure:hover .raised-figure-link-hint .link-arrow { transform: translate(3px, -3px); }
+
+@media (max-width: 860px) {
+  .raised-grid { grid-template-columns: 1fr; min-height: 0; }
+  .raised-photo { height: auto; }
+  .raised-photo-frame { height: auto; aspect-ratio: 4 / 3; }
+  .raised-copy { padding: var(--space-10, 48px) max(16px, env(safe-area-inset-right, 0px)) var(--space-10, 48px) max(16px, env(safe-area-inset-left, 0px)); }
+}
+@media (max-width: 720px) {
+  .raised-figure { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .raised-figure-meta { align-items: flex-start; text-align: left; }
+}
+
+/* =========================================================
+   Ingredients — Botanicals: pinned horizontal scroll-jack. Vertical
+   scroll stops while this section is pinned (the STAGE fills the full
+   viewport — 100vh, same as the hero and tree pins above — which is
+   exactly why none of those three ever shows a gap: nothing is left
+   over to be visibly empty), and scrolling drives the strip right to
+   left until the last card, at which point the pin releases and
+   vertical scrolling resumes. See onSpecimenScroll in js/main.js.
+   ========================================================= */
+/* Stage height is the visible section height (see note above) — reduced by
+   151px (~4cm at 96dpi) here. Pin is kept at the same runway (120vh) plus
+   the new, shorter stage height, so the scroll distance/feel of the slide
+   is unchanged — only the visible height shrinks. */
+.specimen-pin { height: calc(220vh - 151px); position: relative; background: #000; }
+.specimen-stage { position: sticky; top: 0; height: calc(100vh - 151px); overflow: hidden; background: #000; }
+/* Head floats over the images (not a block that pushes them down) so the
+   cards can run the full height of the stage. */
+.specimen-head {
+  position: absolute; top: var(--space-8); left: var(--space-8); z-index: 5;
+  color: #fff; pointer-events: none;
+}
+.specimen-head .eyebrow { color: #9fcf7c; }
+.specimen-head .headline { color: #fff; }
+
+/* Cards sit close together (a thin hairline-width gap, not the page's usual
+   roomy spacing) so the strip reads as one continuous band of specimens.
+   No overflow-x/scroll-snap here — js/main.js drives the track's position
+   entirely from vertical scroll progress, so a native horizontal scroll on
+   the same element would just fight it. */
+.specimen-track { display: flex; height: 100%; gap: 2px; will-change: transform; }
+.specimen-card {
+  position: relative; flex: 0 0 min(45vw, 360px); height: 100%;
+  overflow: hidden;
+}
+.specimen-card img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.specimen-card::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.1) 55%, rgba(0,0,0,.82) 100%);
+}
+.specimen-index {
+  position: absolute; top: var(--space-4); right: var(--space-4); z-index: 2;
+  font-family: var(--font-display); font-style: italic; font-size: clamp(24px, 3vw, 44px);
+  line-height: 1; color: rgba(255,255,255,.22);
+}
+.specimen-info {
+  position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); z-index: 2;
+  color: #fff;
+}
+.specimen-info h3 { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(16px, 1.6vw, 22px); margin: 0; text-transform: none; }
+.specimen-info .latin { font-family: var(--font-sans); font-style: normal; font-size: 11px; opacity: .55; margin-left: var(--space-2); text-transform: uppercase; letter-spacing: .04em; }
+.specimen-info p { margin: var(--space-1) 0 0; font-size: 12px; line-height: 1.35; color: rgba(255,255,255,.75); }
+
+@media (max-width: 720px) {
+  .specimen-pin { height: calc(180vh - 151px); }
+  .specimen-head { top: var(--space-4); left: var(--space-4); }
+}
+
+/* Fallback for reduced motion: a plain horizontally-scrollable strip, no pin */
+.no-scrolljack .specimen-pin { height: auto; }
+.no-scrolljack .specimen-stage { position: relative; height: auto; overflow: visible; padding: var(--space-24) 0 var(--space-16); }
+.no-scrolljack .specimen-head { position: static; margin-bottom: var(--space-8); padding: 0 var(--space-8); }
+.no-scrolljack .specimen-track { overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--space-8); transform: none !important; }
+.no-scrolljack .specimen-card { flex: 0 0 min(45vw, 360px); height: 30vh; scroll-snap-align: start; }
+
+/* =========================================================
+   The Gift Box — the photo of the box being handed around carries the
+   section now, full bleed on the right; the copy sits in its own padded
+   column on the left rather than floating over the image, since the shot
+   already has its own hands and curtain filling every edge.
+   ========================================================= */
+.giftbox { padding: 0; }
+.giftbox__split {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+  min-height: clamp(520px, 86vh, 860px);
+}
+.giftbox__copy {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--space-16) var(--space-8) var(--space-16) max(var(--space-10, 40px), env(safe-area-inset-left, 0px));
+}
+.giftbox__kicker {
+  margin-top: var(--space-5, 20px);
+  font: 600 12px/1 var(--font-sans); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent);
+}
+.giftbox__copy .headline { margin-top: var(--space-3); }
+.giftbox__tags { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-6); }
+.giftbox__lede { max-width: 46ch; margin-top: var(--space-5, 20px); color: var(--ink-muted); }
+.giftbox__cta { margin-top: var(--space-8); }
+
+.giftbox__media { position: relative; overflow: hidden; }
+.giftbox__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+
+@media (max-width: 860px) {
+  .giftbox__split { grid-template-columns: 1fr; min-height: 0; }
+  .giftbox__media { order: -1; height: 56vh; min-height: 340px; }
+  .giftbox__copy { padding: var(--space-12) var(--space-5, 20px); }
+}
+
+/* =========================================================
+   Partners / Collaborators (Field theme)
+   ========================================================= */
+.field-section { padding: var(--space-16) 0; }
+.field-section .headline { color: var(--ink); }
+.field-section.partners { padding-bottom: var(--space-12); }
+
+/* Real partner marks, each white (matte-keyed from the house artwork) on
+   the section's own green — a continuous ticker (same loop mechanism as
+   .events-track: the track's own children are duplicated once in JS so
+   translateX(-50%) is seamless) rather than a static grid, since eleven
+   logos in one row read as a single band of names passing through, not a
+   wall to scan — and it keeps this section's footprint short. */
+.partners-marquee { overflow: hidden; margin-top: var(--space-10, 48px); }
+.partners-track {
+  display: flex; align-items: center; gap: var(--space-16, 64px);
+  width: max-content;
+  animation: pp-partners-scroll 36s linear infinite;
+}
+.partners-marquee:hover .partners-track { animation-play-state: paused; }
+@keyframes pp-partners-scroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.partners-logo {
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  height: 80px;
+}
+.partners-logo img { max-width: none; max-height: 48px; width: auto; height: auto; }
+/* These three are solid, heavy-set wordmarks (Wanakam, Lush, Le:en) with far
+   more ink per pixel than the thinner-lined badges around them — at the
+   same bounding height they visually read as much bigger, so they're
+   capped shorter to land at the same perceived weight as the rest of the
+   grid. */
+.partners-logo--heavy img { max-height: 28px; }
+/* A circular or square mark reads smaller than a wordmark at the same
+   bounding height — its own footprint (the diameter/side) is narrower
+   than a wide wordmark's, even with the same height, so the eye reads it
+   as the lesser logo. These five (the round badges, the Earth cross mark,
+   the square Meet Me At The Hotel icon) get a taller cap to bring their
+   visual footprint up to the same weight as the wordmarks around them. */
+.partners-logo--compact img { max-height: 68px; }
+@media (max-width: 720px) {
+  .partners-track { gap: var(--space-10, 48px); animation-duration: 26s; }
+  .partners-logo { height: 60px; }
+  .partners-logo img { max-height: 36px; }
+  .partners-logo--heavy img { max-height: 22px; }
+  .partners-logo--compact img { max-height: 52px; }
+}
+
+/* Who makes it — its own section again, right under Built-in Impact, on
+   the brand green (theme-field) rather than matching the sections above
+   and below it, so it reads as a deliberate break in the page rather than
+   one more dark band. The logos are black ink on transparent already, so
+   no invert is needed here (that was only for a dark background). */
+.makers2 { padding: var(--space-24) 0; }
+.impact__makers-grid {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); column-gap: var(--space-16);
+  align-items: start;
+}
+.impact__makers-kicker {
+  font-family: var(--font-display); font-style: italic; font-weight: 400; text-transform: uppercase;
+  font-size: clamp(26px, 3.4vw, 46px); line-height: 1.02; letter-spacing: -.02em; margin: 0;
+}
+/* Read as an equation (De Frisdrank Fabriek + Treesistance = Purpose), not a
+   row of equal cells — logos and operators sit in one flexible line with no
+   divider between them, the "+"/"=" set in the section's display face at a
+   size that visually balances the logo marks either side of it. */
+.makers__logos {
+  display: flex; align-items: center; flex-wrap: wrap;
+  width: 100%; margin-top: var(--space-8); padding: var(--space-6) 0; gap: var(--space-6);
+  border-top: var(--stroke-hairline) solid rgba(0,0,0,.22); border-bottom: var(--stroke-hairline) solid rgba(0,0,0,.22);
+}
+.makers__logos img.makers__logo { opacity: .9; }
+.makers__logo-cell { display: flex; align-items: center; flex: 0 0 auto; }
+.makers__logo { height: 2.4vw; max-height: 36px; width: auto; display: block; }
+.makers__op {
+  flex: 0 0 auto; font-family: var(--font-display); font-style: italic; font-weight: 500;
+  font-size: clamp(22px, 2.9vw, 34px); line-height: 1; color: var(--ink-black); opacity: .7;
+}
+.makers__body { max-width: 56ch; margin: var(--space-6) 0 0; line-height: 1.6; color: var(--ink-muted); }
+
+.impact__makers-right .video-916 { width: 100%; max-width: none; aspect-ratio: 9/16; border: var(--stroke-hairline) solid rgba(0,0,0,.25); }
+
+@media (max-width: 900px) {
+  .makers2 { padding: var(--space-16) 0; }
+  .impact__makers-grid { grid-template-columns: 1fr; gap: var(--space-8); }
+  .makers__logos { flex-direction: column; align-items: flex-start; padding: var(--space-5) 0; gap: var(--space-4); }
+  .makers__logo { height: 26px; max-height: none; }
+  .makers__op { font-size: 22px; }
+  .impact__makers-right { max-width: 420px; }
+}
+
+/* ---------- Reusable 9:16 video slot (founder video, interview spread, etc.) ---------- */
+.video-916 {
+  position: relative; display: block; width: 100%; max-width: 280px; aspect-ratio: 9/16;
+  overflow: hidden; border-radius: var(--radius-glyph); background: #000;
+  cursor: pointer; margin: 0 auto; text-decoration: none; color: inherit;
+  border: none; padding: 0; font: inherit; -webkit-appearance: none; appearance: none;
+}
+.video-916 img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-pour) var(--ease-pour); }
+.video-916:hover img { transform: scale(1.04); }
+.video-916 .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.75) 100%); }
+.video-916 .play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 52px; height: 52px; border-radius: 50%; border: var(--stroke-hairline) solid #fff;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  transition: background var(--dur-snap), color var(--dur-snap), transform var(--dur-snap);
+}
+.video-916:hover .play { background: #fff; color: #000; transform: translate(-50%,-50%) scale(1.08); }
+.video-916.placeholder {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ground-raised);
+  border: 1px dashed var(--ink-muted); cursor: default;
+}
+.video-916.placeholder .ph-text { color: var(--ink-muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-align: center; padding: var(--space-6); }
+
+/* =========================================================
+   People with Purpose — split in two: read the real interviews (a row of
+   portraits that open a scrollable reader built from the actual "People
+   with Purpose" interview spreads — see .interview-modal below), then
+   watch the clips, each half with its own small sub-label rather than one
+   undifferentiated row of cards.
+   An off-white "paper" tone instead of true black (.theme-night's usual
+   ground) — reads more like a printed editorial page than a night theme,
+   which suits a section that's really a set of interviews. Overridden at
+   .pwp.theme-night (specificity over .theme-night alone) so only this
+   section's tokens change. */
+.pwp.theme-night {
+  --ground: #f5f1e6; --ground-raised: #ece5d3;
+  --ink: #171511; --ink-muted: #5a5346; --rule: #171511;
+  background: var(--ground); color: var(--ink);
+}
+.pwp { padding: var(--space-24) 0; }
+.pwp .eyebrow { color: #4f7a2e; }
+.pwp .headline { max-width: 760px; }
+.pwp .intro { max-width: 560px; color: var(--ink-muted); margin-top: var(--space-6); }
+
+.pwp-sublabel {
+  margin: var(--space-16) 0 0; font: 600 11px/1 var(--font-sans); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-muted); display: flex; align-items: center; gap: var(--space-3);
+}
+.pwp-sublabel::after { content: ""; flex: 1; height: var(--stroke-hairline); background: rgba(0,0,0,.15); }
+.pwp .intro + .pwp-sublabel { margin-top: var(--space-10, 48px); }
+
+.pwp-carousel { margin-top: var(--space-6); position: relative; }
+.pwp-track {
+  display: flex; gap: var(--space-6); overflow-x: auto; scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-6);
+  scrollbar-width: none;
+}
+.pwp-track::-webkit-scrollbar { display: none; }
+.pwp-card {
+  flex: 0 0 auto; width: min(78vw, 320px); scroll-snap-align: start;
+  position: relative; overflow: hidden; border-radius: var(--radius-0);
+  background: var(--ground-raised);
+  border: none; padding: 0; margin: 0; text-align: left; font: inherit; color: inherit;
+  cursor: pointer; display: block;
+}
+.pwp-card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; transition: transform var(--dur-pour) var(--ease-pour); }
+.pwp-card:hover img { transform: scale(1.05); }
+.pwp-card .meta { padding: var(--space-4) var(--space-2) 0; }
+.pwp-card .name { font-family: var(--font-display); font-style: italic; font-size: 24px; margin: 0; }
+.pwp-card .role { font: 400 13px/1.4 var(--font-sans); color: var(--ink-muted); margin-top: 4px; }
+
+/* Cards that play a clip (instead of opening the bio modal) get a play
+   badge centered over the image only, via this positioned wrapper. */
+.pwp-card-media { position: relative; }
+.pwp-card-play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 48px; height: 48px; border-radius: 50%; border: var(--stroke-hairline) solid #fff;
+  display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px;
+  background: rgba(0,0,0,.25); pointer-events: none;
+  transition: background var(--dur-snap), transform var(--dur-snap);
+}
+.pwp-card:hover .pwp-card-play { background: rgba(0,0,0,.55); transform: translate(-50%,-50%) scale(1.08); }
+
+.pwp-nav { display: flex; gap: var(--space-2); margin-top: var(--space-6); }
+.pwp-nav button {
+  width: 40px; height: 40px; border-radius: 50%; border: var(--stroke-hairline) solid var(--rule);
+  background: transparent; color: var(--ink); cursor: pointer; font-size: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background var(--dur-snap), color var(--dur-snap);
+}
+.pwp-nav button:hover { background: var(--ink); color: var(--ground); }
+
+/* =========================================================
+   The Purpose Club — a membership not yet open. The perks are Purpose's
+   own (not Treesistance's wording), though the "join early, get a badge,
+   hear from the guardians first" shape of the idea is a deliberate echo of
+   how Treesistance frames its own Guardian program.
+   ========================================================= */
+.club { position: relative; padding: 14vh 0 10vh; border-top: var(--stroke-hairline) solid rgba(255,255,255,.14); overflow: hidden; }
+.club__bg { position: absolute; inset: 0; z-index: 0; }
+.club__bg img { width: 100%; height: 100%; object-fit: cover; }
+.club__bg-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.38) 50%, rgba(0,0,0,.65) 100%); }
+.club__grid { position: relative; z-index: 1; }
+.club__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--space-16); align-items: start; }
+.club__lede { max-width: 42ch; margin-top: var(--space-5, 20px); color: var(--ink-muted); }
+.club__cta { margin-top: var(--space-8); }
+
+.club__perks { list-style: none; margin: 0; padding: 0; border-top: var(--stroke-hairline) solid rgba(255,255,255,.15); }
+.club__perk {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-5, 20px);
+  padding: var(--space-6) 0; border-bottom: var(--stroke-hairline) solid rgba(255,255,255,.15);
+}
+.club__perk-index { font-family: var(--font-display); font-style: italic; font-size: 28px; line-height: 1; color: var(--purpose-green); }
+.club__perk-title { font: 600 15px/1.3 var(--font-sans); margin: 0 0 4px; }
+.club__perk-text { color: var(--ink-muted); font-size: 14px; line-height: 1.5; margin: 0; }
+@media (max-width: 860px) { .club__grid { grid-template-columns: 1fr; gap: var(--space-8); } }
+
+/* =========================================================
+   Events / Moments — a marquee of photos passing through
+   ========================================================= */
+.events { padding: 0; }
+.events-marquee { position: relative; overflow: hidden; }
+.events-overlay {
+  position: absolute; z-index: 2; top: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 100%);
+  padding-top: var(--space-16); padding-bottom: var(--space-12);
+}
+.events-overlay .eyebrow { color: rgba(255,255,255,.75); }
+.events-overlay .headline { max-width: 600px; color: #fff; }
+.events-track {
+  display: flex; gap: 0; width: max-content;
+  animation: pp-events-scroll 50s linear infinite;
+}
+.events-marquee:hover .events-track { animation-play-state: paused; }
+.events-track img {
+  height: 60vh; max-height: 460px; width: auto; flex: none;
+  object-fit: cover;
+  filter: grayscale(0.15);
+  transition: filter var(--dur-step), transform var(--dur-step);
+}
+.events-track img:hover { filter: grayscale(0); transform: scale(1.015); }
+@keyframes pp-events-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 720px) {
+  .events-track img { height: 40vh; }
+  .events-overlay { padding-top: var(--space-8); }
+}
+
+/* video modal */
+.video-modal {
+  position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.92);
+  display: none; align-items: center; justify-content: center; padding: var(--space-8);
+}
+.video-modal.open { display: flex; }
+.video-modal .modal-inner { width: min(900px, 100%); }
+.video-modal video { width: 100%; max-height: 80vh; background: #000; }
+.video-modal iframe { width: 100%; aspect-ratio: 16/9; max-height: 80vh; background: #000; border: 0; }
+.video-modal .modal-head { display: flex; justify-content: space-between; align-items: baseline; color: #fff; margin-bottom: var(--space-4); }
+.video-modal .modal-close { background: none; border: none; color: #fff; font-size: 28px; cursor: pointer; line-height: 1; }
+
+/* Interview reader: opened from a portrait in the "Read their stories"
+   row. Not a single image with prev/next between different people (that
+   hid most of each interview) — a vertically scrollable column of that
+   one person's actual spreads (cover, pull-quote, Q&A pages, straight
+   from the People with Purpose zine), closed by the one button fixed to
+   the top of the viewport. Closing returns to this same section — the
+   modal never navigates the page anywhere. */
+.interview-modal {
+  position: fixed; inset: 0; z-index: 1000; background: rgba(8,10,8,.97);
+  display: none; flex-direction: column; align-items: center;
+}
+.interview-modal.open { display: flex; }
+.interview-modal-head {
+  position: sticky; top: 0; z-index: 2; width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding: max(var(--space-4), env(safe-area-inset-top, 0px)) var(--space-6) var(--space-3);
+  background: linear-gradient(180deg, rgba(8,10,8,.95) 0%, rgba(8,10,8,.7) 70%, rgba(8,10,8,0) 100%);
+  color: #fff;
+}
+.interview-modal-name { font-family: var(--font-display); font-style: italic; font-size: 20px; margin: 0; }
+.interview-modal-role { font-size: 12px; opacity: .65; margin: 2px 0 0; }
+.interview-modal-close {
+  background: none; border: var(--stroke-hairline) solid rgba(255,255,255,.4); color: #fff;
+  width: 40px; height: 40px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex: none;
+  transition: background var(--dur-snap);
+}
+.interview-modal-close:hover { background: rgba(255,255,255,.15); }
+.interview-modal-scroll {
+  width: 100%; max-width: 640px; flex: 1; overflow-y: auto; padding: 0 0 var(--space-16);
+  -webkit-overflow-scrolling: touch;
+}
+.interview-modal-scroll img { width: 100%; height: auto; display: block; }
+.interview-modal-scroll img + img { margin-top: 2px; }
+
+/* carousel trigger cards: a thumb only, name/role live below like the
+   other cards in this row */
+.pwp-card.pwp-person img { aspect-ratio: 3/4; object-fit: cover; }
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.footer { background: var(--ink-black); color: #fff; padding: var(--space-24) 0 var(--space-8); }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-8); flex-wrap: wrap; }
+.footer .wordmark { height: 32px; filter: invert(1) brightness(2); margin-bottom: var(--space-4); }
+.footer-cols { display: flex; gap: var(--space-16); flex-wrap: wrap; }
+.footer-col h4 { font: 500 12px/1.3 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); margin: 0 0 var(--space-3); }
+.footer-col a, .footer-col p { display: block; text-decoration: none; color: rgba(255,255,255,.85); font-size: 14px; margin-bottom: var(--space-2); }
+.footer-rule { height: var(--stroke-hairline); background: rgba(255,255,255,.2); margin: var(--space-16) 0 var(--space-6); }
+.footer-bottom { display: flex; justify-content: space-between; color: rgba(255,255,255,.4); font-size: 12px; flex-wrap: wrap; gap: var(--space-2); }
+
+/* reveal-on-scroll utility */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease-pour), transform .7s var(--ease-pour); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scrollcue-arrow, .hero-layer-bg, .events-track, .partners-track { animation: none !important; }
+  .hero-layer.layer-b { filter: none !important; opacity: 0; }
+  .reveal { transition: none; opacity: 1; transform: none; }
+  .raised-photo-frame img { transform: none !important; }
+}

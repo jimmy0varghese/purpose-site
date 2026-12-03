@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Purpose — A drink with a purpose</title>
+<meta name="description" content="Superfruit-powered hydration made from the Amazon, made in Amsterdam. 10 cents from every can funds Indigenous Forest Guardians." />
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="mg-chapter" id="mgChapter" aria-hidden="true"></div>
+
+<!-- The hero's background transition is a noise dissolve, not a spin or a flat
+     crossfade: a static grain texture (assets/img/dissolve-noise.png) is used
+     as a luminance mask on #layerB, and its own brightness/contrast (plain
+     CSS filter functions on the <image> inside #pp-dissolve-mask, driven by
+     scroll in js/main.js) sweeps a threshold across that noise, so the
+     incoming scene appears over the outgoing one in uneven, organic patches —
+     like paper catching unevenly in different places at once — never a wipe
+     or a spin. This uses ordinary CSS filter functions rather than a custom
+     SVG filter graph (feTurbulence/feComponentTransfer) because at least one
+     engine does not reliably repaint when a custom filter primitive's
+     attribute is mutated directly — brightness()/contrast() are part of the
+     standard CSS pipeline and always repaint. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <mask id="pp-dissolve-mask" maskContentUnits="objectBoundingBox" maskUnits="objectBoundingBox" x="0" y="0" width="1" height="1">
+    <image id="ppDissolveImg" href="assets/img/dissolve-noise.png" x="0" y="0" width="1" height="1" preserveAspectRatio="none" style="filter: brightness(0.3) contrast(12);" />
+  </mask>
+</svg>
+
+<!-- ============ NAV ============ -->
+<nav class="nav on-dark" id="nav">
+  <a href="#top"><img class="wordmark" src="assets/logo/purpose-wordmark-black.svg" alt="Purpose" /></a>
+  <ul class="nav-links">
+    <li><a href="#what">The Drink</a></li>
+    <li><a href="#ingredients">Botanicals</a></li>
+    <li><a href="#giftbox">Gift Box</a></li>
+    <li><a href="#people">People with Purpose</a></li>
+    <li><a href="#club">The Club</a></li>
+    <li><a href="#partners">Partners</a></li>
+    <li><a href="#footer">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="nav-shop" href="https://www.houseofchi.nl/product/purpose-drink-passionfruit-damiana-can" target="_blank" rel="noopener" aria-label="Shop Purpose">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Shop</span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<div id="top"></div>
+<section class="hero-pin" id="hero" data-chapter="Purpose">
+  <div class="hero-stage" id="heroStage">
+    <!-- Swap this pair any time: just change data-img (and data-label if you want
+         the caption below to follow). Nothing else in the page needs to change. -->
+    <div class="hero-layer layer-a" id="layerA" data-img="assets/img/hero-amazon.jpg" data-label="Made from the Amazon">
+      <div class="hero-layer-bg"></div>
+    </div>
+    <div class="hero-layer layer-b" id="layerB" data-img="assets/img/hero-amsterdam.jpg" data-label="Made in Amsterdam">
+      <div class="hero-layer-bg"></div>
+    </div>
+
+    <div class="hero-can" id="heroCan">
+      <img src="assets/img/can-cutout.webp" alt="Purpose can" />
+    </div>
+
+    <div class="hero-duality" id="heroDuality">
+      <span class="seg" id="dualityLeft"></span>
+      <span class="rule" id="dualityRule"></span>
+      <span class="seg" id="dualityRight"></span>
+    </div>
+
+    <div class="hero-scrollcue" aria-hidden="true">
+      <svg class="hero-scrollcue-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE DRINK ============ -->
+<!-- No product photo, no scroll-jack: the case is made entirely in type
+     and in the five facts below, which are plain, always-visible copy —
+     not gated behind a click (see .drink-attr in styles.css). -->
+<section class="drink" id="what" data-chapter="01 — The Drink">
+  <div class="container">
+    <div class="drink__head">
+      <div class="eyebrow reveal">( 01 — The Drink )</div>
+      <h2 class="headline h-xl reveal" style="transition-delay: calc(var(--stagger) * 1)">An Amazonian<br/>superfruit drink,<br/>made to feel good.</h2>
+      <p class="drink__lede body-l reveal" style="transition-delay: calc(var(--stagger) * 2)">Purpose is brewed in Amsterdam from seven botanicals sourced from the Amazon rainforest. A drink that tastes good and does good by design.</p>
+    </div>
+
+    <div class="drink-attrs">
+      <div class="drink-attr reveal" style="transition-delay: calc(var(--stagger) * 3)">
+        <div>
+          <span class="drink-attr-label">Origin</span>
+          <span class="drink-attr-value">Amazon rainforest &rarr; Amsterdam</span>
+        </div>
+        <p class="drink-attr-note">Seven rainforest botanicals, canned in Amsterdam. Every can funds the Indigenous guardians defending the forest.</p>
+      </div>
+      <div class="drink-attr reveal" style="transition-delay: calc(var(--stagger) * 3)">
+        <div>
+          <span class="drink-attr-label">Taste</span>
+          <span class="drink-attr-value">Refreshingly tropical, lightly sweet</span>
+        </div>
+        <!-- TODO: pending Tim sign-off -->
+        <p class="drink-attr-note">No refined sugar — the sweetness comes from organic agave nectar.</p>
+      </div>
+      <div class="drink-attr reveal" style="transition-delay: calc(var(--stagger) * 3)">
+        <div>
+          <span class="drink-attr-label">Function</span>
+          <span class="drink-attr-value">Mood, immunity, flow</span>
+        </div>
+        <p class="drink-attr-note">Every ingredient has a reason to be there. Generations of forest knowledge in one can.</p>
+      </div>
+      <div class="drink-attr reveal" style="transition-delay: calc(var(--stagger) * 3)">
+        <div>
+          <span class="drink-attr-label">Certification</span>
+          <span class="drink-attr-value">EU Certified Organic</span>
+        </div>
+        <!-- TODO: pending Tim sign-off -->
+        <p class="drink-attr-note">Certified organic from field to can, and audited every year to keep it that way.</p>
+      </div>
+      <div class="drink-attr reveal" style="transition-delay: calc(var(--stagger) * 3)">
+        <div>
+          <span class="drink-attr-label">Material</span>
+          <span class="drink-attr-value">Recycled aluminium</span>
+        </div>
+        <!-- TODO: pending Tim sign-off -->
+        <p class="drink-attr-note">Infinitely recyclable, and recycled more than any other drinks container in Europe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPACT / TICKER ============ -->
+<!-- Sits directly above Funds Raised: explains what the money funds before
+     the ticker shows the number it has raised. -->
+<section class="impact theme-night" id="impact" data-chapter="02 — Built-in Impact">
+  <div class="impact__hero">
+    <img class="impact__hero-img" src="assets/img/impact-guardians-truck.jpg" alt="Indigenous Forest Guardians on patrol in the Brazilian Amazon" loading="lazy" />
+    <div class="impact__hero-scrim"></div>
+    <div class="impact__hero-bottom">
+      <div class="impact__hero-copy">
+        <div class="eyebrow reveal">( 02 — Built-in impact )</div>
+        <h2 class="headline h-m reveal" style="transition-delay: calc(var(--stagger) * 1)">This isn't charity.<br/>It's justice&#8209;fueled commerce.</h2>
+        <p class="body reveal" style="transition-delay: calc(var(--stagger) * 2)">The rainforest isn't our charity — it's our co-owner. Every can funds frontline Indigenous guardians defending the Amazon, with verified, transparent partnerships you can track.</p>
+      </div>
+      <div class="impact__hero-stats">
+        <div class="impact__hero-stat reveal">
+          <div class="num"><span class="count-up" data-prefix="&euro;" data-target="0.10" data-decimals="2">0.00</span></div>
+          <div class="label">Sent per can sold<br/>to Indigenous Forest Guardians</div>
+        </div>
+        <div class="impact__hero-stat reveal">
+          <div class="num">Majority</div>
+          <div class="label">Equity in Purpose held<br/>by our NGO partner, Treesistance</div>
+        </div>
+        <div class="impact__hero-stat reveal">
+          <div class="num"><span class="count-up" data-target="2000000">0</span> Ha</div>
+          <div class="label">Of forest under protection<br/>through the Treesistance Guardian Program</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUNDS RAISED ============ -->
+<!-- Figure sourced from purposedrinks.com. Update data-target on #raisedAmount
+     whenever the real total changes — see the note in js/main.js for how.
+     Deliberately plain: the photo is untreated (its own color, no filter, no
+     texture), and nothing here is gated behind a click. Whatever design
+     effort this section has goes into the layout (grid, restraint, quiet
+     hierarchy) and into two small motions — a staggered entrance and a slow
+     parallax drift on the photo — not into added graphics. -->
+<section class="raised theme-field" id="raised" data-chapter="03 — Funds Raised">
+  <div class="raised-grid">
+    <figure class="raised-photo reveal" style="transition-delay: calc(var(--stagger) * 1)">
+      <div class="raised-photo-frame">
+        <img src="assets/img/forest-guardians.jpg" alt="Indigenous Forest Guardians walking a forest trail in the Amazon" loading="lazy" />
+      </div>
+      <figcaption class="raised-photo-caption">Forest Guardians on patrol, Brazilian Amazon</figcaption>
+    </figure>
+
+    <div class="raised-copy">
+      <div class="eyebrow reveal" style="transition-delay: calc(var(--stagger) * 2)">( 03 — Funds Raised )</div>
+      <p class="raised-statement reveal" style="transition-delay: calc(var(--stagger) * 3)">&euro;0.10 from every can goes directly to the people protecting the forest.</p>
+
+      <a class="raised-figure reveal" href="https://www.treesistance.com" target="_blank" rel="noopener noreferrer" style="transition-delay: calc(var(--stagger) * 4)">
+        <span class="raised-num"><span class="raised-sym">&euro;</span><span class="count-up" id="raisedAmount" data-target="2053.13" data-decimals="2">0.00</span></span>
+        <span class="raised-figure-meta">
+          <span class="raised-figure-label">Raised so far</span>
+          <span class="raised-figure-link-hint">Visit Treesistance <span class="link-arrow">&#8599;</span></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INGREDIENTS — SPECIMEN INDEX ============ -->
+<section class="specimen-pin" id="ingredients" data-chapter="04 — The Botanicals">
+  <div class="specimen-stage" id="specimenStage">
+    <div class="specimen-head">
+      <div class="eyebrow">( 04 — The Botanicals )</div>
+      <h2 class="headline h-l">Seven plants.<br/>One rainforest.</h2>
+    </div>
+
+    <div class="specimen-track" id="specimenTrack">
+      <article class="specimen-card">
+        <img src="assets/img/ingredients/passion-fruit.jpg" alt="Passion fruit, cut open" loading="lazy" />
+        <span class="specimen-index">01</span>
+        <div class="specimen-info">
+          <h3>Passion Fruit</h3>
+          <p>Rich in antioxidants, great for skin and immunity.</p>
+        </div>
+      </article>
+      <article class="specimen-card">
+        <img src="assets/img/ingredients/graviola.jpg" alt="Graviola, soursop fruit" loading="lazy" />
+        <span class="specimen-index">02</span>
+        <div class="specimen-info">
+          <h3>Graviola <span class="latin">Soursop</span></h3>
+          <p>Mood support, antioxidant-rich.</p>
+        </div>
+      </article>
+      <article class="specimen-card">
+        <img src="assets/img/ingredients/capim-santo.jpg" alt="Capim santo, lemongrass stalks" loading="lazy" />
+        <span class="specimen-index">03</span>
+        <div class="specimen-info">
+          <h3>Capim Santo <span class="latin">Lemongrass</span></h3>
+          <p>Calming, with digestive support.</p>
+        </div>
+      </article>
+      <article class="specimen-card">
+        <img src="assets/img/ingredients/acerola.jpg" alt="Acerola cherries on the branch" loading="lazy" />
+        <span class="specimen-index">04</span>
+        <div class="specimen-info">
+          <h3>Acerola Cherry</h3>
+          <p>A vitamin C powerhouse.</p>
+        </div>
+      </article>
+      <article class="specimen-card">
+        <img src="assets/img/ingredients/urucum.jpg" alt="Urucum, annatto seed pods" loading="lazy" />
+        <span class="specimen-index">05</span>
+        <div class="specimen-info">
+          <h3>Urucum <span class="latin">Annatto</span></h3>
+          <p>Anti-inflammatory, used traditionally for vitality.</p>
+        </div>
+      </article>
+      <article class="specimen-card">
+        <img src="assets/img/ingredients/damiana.jpg" alt="Damiana leaf and flower" loading="lazy" />
+        <span class="specimen-index">06</span>
+        <div class="specimen-info">
+          <h3>Damiana</h3>
+          <p>Referenced traditionally for energy, libido and mental clarity.</p>
+        </div>
+      </article>
+      <article class="specimen-card">
+        <img src="assets/img/ingredients/capsicum.jpg" alt="Capsicum pepper" loading="lazy" />
+        <span class="specimen-index">07</span>
+        <div class="specimen-info">
+          <h3>Capsicum</h3>
+          <p>A warming botanical, used traditionally to support circulation.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLABORATORS ============ -->
+<section class="makers2 theme-field" id="collaborators" data-chapter="05 — Who Makes Purpose">
+  <div class="container impact__makers-grid">
+    <div class="impact__makers-left">
+      <p class="eyebrow reveal">( 05 — Who makes Purpose )</p>
+      <p class="impact__makers-kicker reveal">A collaboration,<br />not a corporation.</p>
+      <div class="makers__logos reveal" style="transition-delay: calc(var(--stagger) * 2)">
+        <div class="makers__logo-cell"><img class="makers__logo" src="assets/logo/logo-de-frisdrank-fabriek.png" alt="De Frisdrank Fabriek" /></div>
+        <span class="makers__op" aria-hidden="true">+</span>
+        <div class="makers__logo-cell"><img class="makers__logo" src="assets/logo/logo-treesistance.png" alt="Treesistance" /></div>
+        <span class="makers__op" aria-hidden="true">=</span>
+        <div class="makers__logo-cell"><img class="makers__logo" src="assets/logo/logo-purpose-wordmark.png" alt="Purpose" /></div>
+      </div>
+      <p class="makers__body reveal" style="transition-delay: calc(var(--stagger) * 3)"><strong>Treesistance</strong> works at the intersection where crime science and Indigenous knowledge meet, and holds majority equity in Purpose. <strong>De Frisdrank Fabriek</strong>, the artisanal soft drink maker behind the can, crafts every batch from real, organic ingredients.</p>
+    </div>
+    <div class="impact__makers-right reveal" style="transition-delay: calc(var(--stagger) * 4)">
+      <button type="button" class="video-916" data-youtube="4Yz3akE0-eQ" data-name="How did we find our Purpose" data-role="The origin story, made from the Amazon, made in Amsterdam" aria-label="Watch &quot;How did we find our Purpose&quot;">
+        <img src="assets/img/collab-video-thumb.jpg" alt="The origin story of Purpose — made from the Amazon, made in Amsterdam" />
+        <div class="scrim"></div>
+        <div class="play">&#9658;</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE GIFT BOX ============ -->
+<!-- A real 3D render of the brand's own box (assets/img/box/box-render.png,
+     transparent-background) rather than the earlier CSS-built cube — front
+     and side panels are both baked into the one photo-real image, so it's
+     shown as-is rather than reassembled from flat dieline crops. -->
+<section class="giftbox theme-night" id="giftbox" data-chapter="06 — The Gift Box">
+  <div class="giftbox__split">
+    <div class="giftbox__copy">
+      <div class="eyebrow reveal">( 06 — The Gift Box )</div>
+      <p class="giftbox__kicker reveal">The thank-you gift, this winter.</p>
+      <h2 class="headline h-l reveal" style="transition-delay: calc(var(--stagger) * 1)">For the people in your life, who make a difference.</h2>
+      <p class="giftbox__lede body-l reveal" style="transition-delay: calc(var(--stagger) * 2)">Someone you know lives with purpose. Thank them with a box that does the same. Every can funds the Indigenous Forest Guardians protecting the Amazon.</p>
+      <div class="giftbox__tags reveal" style="transition-delay: calc(var(--stagger) * 3)">
+        <span class="mg-tag">Limited &mdash; winter only</span>
+        <span class="mg-tag">Ships December</span>
+      </div>
+      <!-- TODO: Swap to House of Chi shop link once the gift box is listed. -->
+      <a class="btn btn-line giftbox__cta reveal" href="mailto:hello@purposedrinks.com?subject=Purpose%20Gift%20Box" style="transition-delay: calc(var(--stagger) * 4)">Notify me when it drops <span class="arrow">&rarr;</span></a>
+    </div>
+    <div class="giftbox__media reveal" style="transition-delay: calc(var(--stagger) * 3)">
+      <img src="assets/img/giftbox-hands.jpg" alt="Four hands reaching in to hold a Purpose gift box reading &quot;Finally, you've found your Purpose,&quot; against a red velvet curtain" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ PEOPLE WITH PURPOSE ============ -->
+<!-- Split in two: real interviews first (press a portrait to open the
+     actual zine spread — cover, pull-quote, Q&A — in a scrollable reader,
+     see #interviewModal below), then the canal-side video clips. -->
+<section class="pwp theme-night" id="people" data-chapter="07 — People with Purpose">
+  <div class="container">
+    <div class="eyebrow reveal">( 07 — People with Purpose )</div>
+    <h2 class="headline h-l reveal" style="transition-delay: calc(var(--stagger) * 1)">People with Purpose</h2>
+    <p class="intro body reveal" style="transition-delay: calc(var(--stagger) * 2)">Conversations with guardians, innovators, and other people with purpose.</p>
+
+    <p class="pwp-sublabel">Read their stories</p>
+    <div class="pwp-carousel">
+      <div class="pwp-track" id="pwpTrack">
+        <button class="pwp-card pwp-person reveal" data-person="dada" data-count="6" data-name="Dad&aacute; Borari" data-role="Chief, Mar&oacute; Indigenous Territory">
+          <img src="assets/img/pwp/dada-thumb.jpg" alt="Dad&aacute; Borari" />
+          <div class="meta">
+            <p class="name">Dad&aacute; Borari</p>
+            <p class="role">Chief, Mar&oacute; Indigenous Territory</p>
+          </div>
+        </button>
+        <button class="pwp-card pwp-person reveal" data-person="fernando" data-count="5" data-name="Fernando Russo" data-role="Impact investor, regenerative agriculture">
+          <img src="assets/img/pwp/fernando-thumb.jpg" alt="Fernando Russo" />
+          <div class="meta">
+            <p class="name">Fernando Russo</p>
+            <p class="role">Impact investor, regenerative agriculture</p>
+          </div>
+        </button>
+        <button class="pwp-card pwp-person reveal" data-person="tim" data-count="5" data-name="Tim van Deursen" data-role="Founder, Hack the Planet">
+          <img src="assets/img/pwp/tim-thumb.jpg" alt="Tim van Deursen" />
+          <div class="meta">
+            <p class="name">Tim van Deursen</p>
+            <p class="role">Founder, Hack the Planet</p>
+          </div>
+        </button>
+        <button class="pwp-card pwp-person reveal" data-person="rashi" data-count="5" data-name="Rashi Agarwal" data-role="Content creator &amp; storyteller">
+          <img src="assets/img/pwp/rashi-thumb.jpg" alt="Rashi Agarwal" />
+          <div class="meta">
+            <p class="name">Rashi Agarwal</p>
+            <p class="role">Content creator &amp; storyteller</p>
+          </div>
+        </button>
+        <button class="pwp-card pwp-person reveal" data-person="ilco" data-count="5" data-name="Ilco van der Linde" data-role="Founder, OceanLove">
+          <img src="assets/img/pwp/ilco-thumb.jpg" alt="Ilco van der Linde" />
+          <div class="meta">
+            <p class="name">Ilco van der Linde</p>
+            <p class="role">Founder, OceanLove</p>
+          </div>
+        </button>
+      </div>
+      <div class="pwp-nav">
+        <button id="pwpPrev" aria-label="Previous">&larr;</button>
+        <button id="pwpNext" aria-label="Next">&rarr;</button>
+      </div>
+    </div>
+
+    <p class="pwp-sublabel">Watch them</p>
+    <div class="pwp-carousel">
+      <div class="pwp-track">
+        <button class="pwp-card reveal" data-youtube="i_fWqEKNZzY" data-name="Luigi Zottoli" data-role="What if socialising didn&rsquo;t mean another night out?">
+          <div class="pwp-card-media">
+            <img src="assets/img/pwp-video-1.jpg" alt="Luigi, on an Amsterdam canal" />
+            <span class="pwp-card-play" aria-hidden="true">&#9658;</span>
+          </div>
+          <div class="meta">
+            <p class="name">Luigi Zottoli</p>
+            <p class="role">What if socialising didn&rsquo;t mean another night out?</p>
+          </div>
+        </button>
+        <button class="pwp-card reveal" data-youtube="63PIIMO_sBE" data-name="Jason Silva" data-role="Filmmaker, futurist, wonder junkie &mdash; the mind behind Shots of Awe.">
+          <div class="pwp-card-media">
+            <img src="assets/img/pwp-video-2.jpg" alt="Jason, on an Amsterdam canal" />
+            <span class="pwp-card-play" aria-hidden="true">&#9658;</span>
+          </div>
+          <div class="meta">
+            <p class="name">Jason Silva</p>
+            <p class="role">Filmmaker, futurist, wonder junkie &mdash; the mind behind Shots of Awe.</p>
+          </div>
+        </button>
+        <div class="pwp-card reveal" style="display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;border:1px dashed rgba(0,0,0,.25);cursor:default">
+          <div class="meta" style="text-align:center;padding:var(--space-6)">
+            <p class="role" style="color:rgba(0,0,0,.4)">More voices<br/>coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE PURPOSE CLUB ============ -->
+<section class="club theme-night" id="club" data-chapter="08 — The Purpose Club">
+  <div class="club__bg" aria-hidden="true">
+    <img src="assets/img/club-floral-bg.jpg" alt="" loading="lazy" />
+    <div class="club__bg-scrim"></div>
+  </div>
+  <div class="container club__grid">
+    <div class="club__copy">
+      <div class="eyebrow reveal">( 08 — Coming Soon )</div>
+      <h2 class="headline h-l reveal" style="transition-delay: calc(var(--stagger) * 1)">The Purpose Club</h2>
+      <p class="club__lede body-l reveal" style="transition-delay: calc(var(--stagger) * 2)">A club for people with purpose, who care about their work, the people around them, and the environment.</p>
+      <a class="btn btn-line club__cta reveal" href="mailto:hello@purposedrinks.com?subject=Purpose%20Club" style="transition-delay: calc(var(--stagger) * 3)">Get early access <span class="arrow">&rarr;</span></a>
+    </div>
+    <ul class="club__perks">
+      <li class="club__perk reveal" style="transition-delay: calc(var(--stagger) * 1)">
+        <span class="club__perk-index">01</span>
+        <div><p class="club__perk-title">Early access</p><p class="club__perk-text">First to try limited drops and new botanicals, before anyone else.</p></div>
+      </li>
+      <li class="club__perk reveal" style="transition-delay: calc(var(--stagger) * 2)">
+        <span class="club__perk-index">02</span>
+        <div><p class="club__perk-title">Member events</p><p class="club__perk-text">Special invitations to tastings, meetups and hear from Indigenous leaders.</p></div>
+      </li>
+      <li class="club__perk reveal" style="transition-delay: calc(var(--stagger) * 3)">
+        <span class="club__perk-index">03</span>
+        <div><p class="club__perk-title">Direct impact</p><p class="club__perk-text">Hear direct from Treesistance; how funds raised = forest protection.</p></div>
+      </li>
+      <li class="club__perk reveal" style="transition-delay: calc(var(--stagger) * 4)">
+        <span class="club__perk-index">04</span>
+        <div><p class="club__perk-title">Recognition</p><p class="club__perk-text">Purpose Club recognises your mission and connects you with likeminded people.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ EVENTS / MOMENTS ============ -->
+<section class="events" id="events" data-chapter="09 — Moments">
+  <div class="events-marquee" id="eventsMarquee">
+    <div class="events-overlay container">
+      <div class="eyebrow reveal">( 09 — Moments )</div>
+      <h2 class="headline h-l reveal" style="transition-delay: calc(var(--stagger) * 1)">Purpose, out in the world.</h2>
+    </div>
+    <div class="events-track">
+      <img src="assets/img/events/event-01.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-02.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-03.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-04.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-05.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-06.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-07.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-08.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-09.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-10.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-11.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-12.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-13.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-14.jpg" alt="Purpose event" loading="lazy" />
+      <img src="assets/img/events/event-15.jpg" alt="Purpose event" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ EARLY PARTNERS ============ -->
+<section class="field-section partners theme-field" id="partners" data-chapter="10 — Collaborators">
+  <div class="container">
+    <div class="eyebrow reveal">( 10 — Collaborators )</div>
+    <h2 class="headline h-l reveal" style="transition-delay: calc(var(--stagger) * 1)">Where you'll find us.</h2>
+  </div>
+  <div class="partners-marquee reveal" style="transition-delay: calc(var(--stagger) * 2)" id="partnersMarquee">
+    <ul class="partners-track">
+      <li class="partners-logo"><img src="assets/img/collab/landmarkt.png" alt="Landmarkt" /></li>
+      <li class="partners-logo partners-logo--compact"><img src="assets/img/collab/ruigoord.png" alt="Ruigoord" /></li>
+      <li class="partners-logo partners-logo--compact"><img src="assets/img/collab/social-hub.png" alt="The Social Hub" /></li>
+      <li class="partners-logo"><img src="assets/img/collab/wk.png" alt="Wieden+Kennedy" /></li>
+      <li class="partners-logo"><img src="assets/img/collab/moral-ambition.png" alt="The School for Moral Ambition" /></li>
+      <li class="partners-logo partners-logo--heavy"><img src="assets/img/collab/wanakam.png" alt="Wanakam" /></li>
+      <li class="partners-logo partners-logo--heavy"><img src="assets/img/collab/lush.png" alt="Lush Netherlands" /></li>
+      <li class="partners-logo partners-logo--compact"><img src="assets/img/collab/earth-race.png" alt="Earth Race" /></li>
+      <li class="partners-logo partners-logo--compact"><img src="assets/img/collab/meet-me-hotel.png" alt="Meet me at the Hotel" /></li>
+      <li class="partners-logo partners-logo--compact"><img src="assets/img/collab/muganga.png" alt="Munganga Theatre" /></li>
+      <li class="partners-logo partners-logo--heavy"><img src="assets/img/collab/leen.png" alt="Le:en Restaurant" /></li>
+    </ul>
+  </div>
+</section>
+
+<!-- interview reader: opened by pressing a portrait in "Read their stories".
+     A vertically scrollable column of that person's actual interview
+     spreads (cover, pull-quote, Q&A), closed by the one button fixed to
+     the top — closing returns to this same section, never navigates away. -->
+<div class="interview-modal" id="interviewModal">
+  <div class="interview-modal-head">
+    <div>
+      <p class="interview-modal-name" id="interviewName"></p>
+      <p class="interview-modal-role" id="interviewRole"></p>
+    </div>
+    <button class="interview-modal-close" id="interviewClose" aria-label="Close">&times;</button>
+  </div>
+  <div class="interview-modal-scroll" id="interviewScroll"></div>
+</div>
+
+<!-- video modal -->
+<div class="video-modal" id="videoModal">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <div>
+        <p class="name" style="font-family:var(--font-display);font-style:italic;font-size:22px;margin:0" id="modalName"></p>
+        <p class="role" style="font-size:13px;opacity:.7;margin:4px 0 0" id="modalRole"></p>
+      </div>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <video id="modalVideo" controls playsinline></video>
+    <iframe id="modalYoutube" style="display:none" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Video player"></iframe>
+    <p id="modalPendingNote" style="color:rgba(255,255,255,.6);font-size:13px;margin-top:var(--space-4);display:none">
+      This interview is being prepared for hosting. Check back soon for the full video.
+    </p>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <img class="wordmark" src="assets/logo/purpose-wordmark-black.svg" alt="Purpose" />
+        <p style="color:rgba(255,255,255,.6);max-width:320px;font-size:14px;margin-top:var(--space-4)">Superfruit-powered hydration with real benefits — made from the Amazon, made in Amsterdam.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@purposedrinks.com">hello@purposedrinks.com</a>
+          <a href="tel:+31202101763">+31 (0) 20 210 1763</a>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#what">The Drink</a>
+          <a href="#ingredients">Botanicals</a>
+          <a href="#giftbox">Gift Box</a>
+          <a href="#people">People with Purpose</a>
+          <a href="#club">The Club</a>
+          <a href="#partners">Partners</a>
+        </div>
+        <div class="footer-col">
+          <h4>Order</h4>
+          <a href="#">D2C webshop</a>
+          <a href="mailto:bestellen@houseofchi.nl">B2B orders</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-rule"></div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Purpose. Good for you. Good for the planet.</span>
+      <span>Made from the Amazon. Made in Amsterdam.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

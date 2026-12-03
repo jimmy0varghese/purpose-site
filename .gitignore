@@ -1,0 +1,13 @@
+.DS_Store
+
+# Large single-file exports generated for sharing/the Claude Artifact viewer —
+# not needed by Netlify, which serves the real index.html/css/js/assets
+# structure directly. Regenerate these locally with build_prototype.py
+# whenever you need a standalone copy to send someone.
+artifact.html
+artifact-standalone.html
+purpose-prototype.html
+purpose-prototype.zip
+
+# Claude Code tooling config, not part of the site
+.claude/

@@ -1,0 +1,73 @@
+/* Purpose — design tokens, lifted from the Purpose design system (tokens.json). */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,700&display=swap");
+
+:root {
+  /* brand colours */
+  --purpose-green: #80c34d;
+  --label-green: #75ca3a;
+  --ink-black: #000000;
+  --paper-white: #ffffff;
+  --mist: #f9faf8;
+  --damiana-mint: #eefff0;
+  --poster-cream: #fffef1;
+  --poster-stock: #ebe7df;
+  --pulp: #f99f0a;
+
+  /* theme: Paper (default) */
+  --ground: #ffffff;
+  --ground-raised: #f9faf8;
+  --ink: #000000;
+  --ink-muted: #4d4d4d;
+  --accent: #80c34d;
+  --on-accent: #000000;
+  --rule: #000000;
+  --focus: #000000;
+
+  /* type */
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Avenir Next", Avenir, "Nunito Sans", system-ui, sans-serif;
+
+  /* spacing */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+
+  /* radius */
+  --radius-0: 0; --radius-glyph: 3px; --radius-label: 6px; --radius-label-lg: 12px;
+
+  /* misc */
+  --slant-window: -14.5deg;
+  --stroke-hairline: 1px;
+
+  /* motion */
+  --dur-snap: 120ms; --dur-step: 240ms; --dur-rise: 640ms; --dur-pour: 900ms; --stagger: 60ms;
+  --ease-pour: cubic-bezier(.2, .8, .2, 1);
+  --ease-snap: cubic-bezier(.7, 0, .2, 1);
+}
+
+/* theme: Field — green ground, black accent (Partners / Collaborators) */
+.theme-field {
+  --ground: #80c34d;
+  --ground-raised: #9ad06e;
+  --ink: #000000;
+  --ink-muted: #1e3310;
+  --accent: #000000;
+  --on-accent: #80c34d;
+  --rule: #000000;
+  --focus: #000000;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+/* theme: Night — black ground, green accent (People with Purpose) */
+.theme-night {
+  --ground: #000000;
+  --ground-raised: #141414;
+  --ink: #ffffff;
+  --ink-muted: #a6a6a6;
+  --accent: #80c34d;
+  --on-accent: #000000;
+  --rule: #ffffff;
+  --focus: #ffffff;
+  background: var(--ground);
+  color: var(--ink);
+}
