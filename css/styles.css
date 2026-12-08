@@ -47,6 +47,7 @@ section { position: relative; }
   font-style: italic;
   font-weight: 400;
   text-transform: uppercase;
+  text-wrap: balance;
   margin: 0;
   color: var(--ink);
 }
@@ -100,19 +101,24 @@ section { position: relative; }
    fill means it reads the same whether the nav is transparent-over-hero
    (.on-dark) or solid-on-scroll, so it needs no per-state color override. */
 .nav-shop {
-  display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
-  padding: 9px 16px 8px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
+  min-height: 44px; padding: 9px 16px 8px; border-radius: 999px;
   background: var(--purpose-green); color: var(--ink-black);
   font: 600 12px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase;
   transition: background var(--dur-snap), color var(--dur-snap);
 }
 .nav-shop:hover { background: var(--ink-black); color: var(--purpose-green); }
-.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+/* 44px padded hit area around the (still visually small) hamburger glyph. */
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 10px; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: currentColor; margin: 5px 0; }
 .nav.on-dark .nav-toggle { color: #fff; }
 .nav.solid .nav-toggle { color: var(--ink); }
 
-@media (max-width: 860px) {
+/* The nav's own crowding point: with all 7 links plus the Shop pill, the
+   nav-links row starts wrapping onto two lines well above the 860px grid
+   breakpoint other sections use below (measured: it still wraps at
+   950-1024px) — so the hamburger switch gets its own, wider threshold. */
+@media (max-width: 1080px) {
   .nav-links { display: none; }
   .nav-toggle { display: block; }
   .nav-links.mobile-open {
@@ -195,54 +201,76 @@ section { position: relative; }
   -webkit-mask: url(#pp-dissolve-mask);
 }
 
+/* Reserved vertical space around the can. --hero-nav-h and
+   --hero-tagline-block are placeholders only — js/main.js overwrites both
+   with the real, measured heights of #nav and #heroDuality on load/resize,
+   so the can's clearance tracks actual rendered geometry (font metrics,
+   wrapping, etc.) instead of a guessed constant. --hero-float-amp reserves
+   extra room for the idle float animation below (#heroCan img's "pp-float"
+   keyframes shift it up by up to 14px at rest), so the can keeps its
+   ~24px minimum gap from the nav even at the top of that float, not just
+   in its un-animated resting position. */
+:root {
+  --hero-nav-h: 92px;
+  --hero-tagline-block: 68px;
+  --hero-gap: 24px;
+  --hero-float-amp: 14px;
+}
+
 .hero-can {
-  position: absolute; left: 50%; top: 47%;
-  width: min(22vw, 240px);
+  position: absolute; left: 50%;
+  /* Vertically centred in the space left between the nav and the tagline,
+     not at a fixed % of the viewport — so it stays centred in that gap
+     even as the gap's own size changes with viewport height. */
+  top: calc((100svh + var(--hero-nav-h) + var(--hero-float-amp) - var(--hero-tagline-block)) / 2);
+  width: fit-content;
   transform: translate(-50%, -50%);
   filter: drop-shadow(0 40px 60px rgba(0,0,0,.45));
   will-change: transform;
   z-index: 5;
 }
-.hero-can img { width: 100%; }
+.hero-can img {
+  display: block;
+  width: auto; height: auto;
+  max-width: min(22vw, 240px);
+  /* Sized from the available HEIGHT (nav to tagline), not the width, so it
+     can never sit behind the nav or crowd the tagline below it. */
+  max-height: calc(100svh - var(--hero-nav-h) - var(--hero-float-amp) - var(--hero-tagline-block) - (var(--hero-gap) * 2));
+}
 
 /* The "Made from X — Made in Y" line always sits below the can, never on
-   it — now at the lower position the scroll cue used to hold, since the
-   cue itself has moved down to a plain arrow near the very bottom edge. */
-/* The two labels differ in length ("Made from the Amazon" vs "Made in
-   Amsterdam"), so centering this as one flex row (its old layout) put the
-   rule off true center — not lined up with the scroll arrow below, which
-   sits at a fixed left:50%. Each piece is now absolutely positioned off
-   that same 50% mark instead, so the rule's own center always lands
-   exactly on it regardless of label width. */
+   it. Built as one centred flex row: [label] [line] [label], so the rule
+   always gets equal margin on both sides and the whole row centres as a
+   unit, regardless of how the two label lengths differ. */
 .hero-duality {
   position: absolute; left: 0; right: 0; bottom: calc(var(--space-8) + 0.5cm); z-index: 7;
-  height: 24px;
+  display: flex; align-items: center; justify-content: center;
   font: 500 16px/1.3 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,.55), 0 2px 16px rgba(0,0,0,.4);
   opacity: 0; will-change: opacity, transform;
+  padding: 0 var(--space-6);
 }
-.hero-duality .seg { position: absolute; top: 50%; margin-top: -11px; white-space: nowrap; }
-#dualityLeft { right: calc(50% + 45px + var(--space-4)); text-align: right; }
-#dualityRight { left: calc(50% + 45px + var(--space-4)); text-align: left; }
+.hero-duality .seg { white-space: nowrap; }
 .hero-duality .rule {
-  position: absolute; left: calc(50% - 45px - var(--space-4)); right: calc(50% - 45px - var(--space-4)); top: 50%; margin-top: -0.5px;
+  flex: 0 0 clamp(40px, 6vw, 90px);
+  margin: 0 clamp(16px, 2vw, 24px);
   height: var(--stroke-hairline); background: #fff; transform: scaleX(0); transform-origin: left;
 }
 
 @media (max-width: 720px) {
-  .hero-can { width: min(32vw, 190px); }
+  :root { --hero-tagline-block: 114px; }
+  .hero-can img { max-width: min(32vw, 190px); }
 
   /* "Made from the Amazon — Made in Amsterdam" doesn't fit on one line at
      phone width without running off both edges, so it stacks instead: one
      label per line with a short vertical rule between them, in place of
      the single horizontal line that joins them side by side on desktop. */
   .hero-duality {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 10px; height: auto; font-size: 13px;
+    flex-direction: column; gap: 10px; font-size: 13px; padding: 0;
   }
-  .hero-duality .seg { position: static; margin-top: 0; text-align: center; }
+  .hero-duality .seg { text-align: center; }
   .hero-duality .rule {
-    position: static; left: auto; right: auto; top: auto; margin-top: 0;
-    width: var(--stroke-hairline); height: 16px;
+    flex: 0 0 16px; width: var(--stroke-hairline); height: auto; margin: 0;
     transform: scaleY(0); transform-origin: top;
   }
 }
@@ -746,7 +774,7 @@ section { position: relative; }
 
 .pwp-nav { display: flex; gap: var(--space-2); margin-top: var(--space-6); }
 .pwp-nav button {
-  width: 40px; height: 40px; border-radius: 50%; border: var(--stroke-hairline) solid var(--rule);
+  width: 44px; height: 44px; border-radius: 50%; border: var(--stroke-hairline) solid var(--rule);
   background: transparent; color: var(--ink); cursor: pointer; font-size: 16px;
   display: inline-flex; align-items: center; justify-content: center;
   transition: background var(--dur-snap), color var(--dur-snap);
@@ -783,11 +811,15 @@ section { position: relative; }
    ========================================================= */
 .events { padding: 0; }
 .events-marquee { position: relative; overflow: hidden; }
+/* A soft dark-to-transparent wash tucked behind the heading only (top-left
+   corner, fading out to the right and downward) — not a flat box over the
+   whole photo strip, which is what this looked like when the gradient ran
+   edge-to-edge at a fixed, hard-bottomed height. */
 .events-overlay {
-  position: absolute; z-index: 2; top: 0; left: 50%; transform: translateX(-50%);
-  width: 100%; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 100%);
-  padding-top: var(--space-16); padding-bottom: var(--space-12);
+  position: absolute; z-index: 2; top: 0; left: 0; margin: 0;
+  width: auto; max-width: min(620px, 72vw); pointer-events: none;
+  background: radial-gradient(130% 160% at 0% 0%, rgba(0,0,0,.6) 0%, rgba(0,0,0,.3) 50%, rgba(0,0,0,0) 78%);
+  padding-top: var(--space-16); padding-bottom: var(--space-16);
 }
 .events-overlay .eyebrow { color: rgba(255,255,255,.75); }
 .events-overlay .headline { max-width: 600px; color: #fff; }
@@ -818,8 +850,11 @@ section { position: relative; }
 .video-modal .modal-inner { width: min(900px, 100%); }
 .video-modal video { width: 100%; max-height: 80vh; background: #000; }
 .video-modal iframe { width: 100%; aspect-ratio: 16/9; max-height: 80vh; background: #000; border: 0; }
-.video-modal .modal-head { display: flex; justify-content: space-between; align-items: baseline; color: #fff; margin-bottom: var(--space-4); }
-.video-modal .modal-close { background: none; border: none; color: #fff; font-size: 28px; cursor: pointer; line-height: 1; }
+.video-modal .modal-head { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: var(--space-4); }
+.video-modal .modal-close {
+  background: none; border: none; color: #fff; font-size: 28px; cursor: pointer; line-height: 1;
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex: none;
+}
 
 /* Interview reader: opened from a portrait in the "Read their stories"
    row. Not a single image with prev/next between different people (that
@@ -844,7 +879,7 @@ section { position: relative; }
 .interview-modal-role { font-size: 12px; opacity: .65; margin: 2px 0 0; }
 .interview-modal-close {
   background: none; border: var(--stroke-hairline) solid rgba(255,255,255,.4); color: #fff;
-  width: 40px; height: 40px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer;
+  width: 44px; height: 44px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer;
   display: flex; align-items: center; justify-content: center; flex: none;
   transition: background var(--dur-snap);
 }

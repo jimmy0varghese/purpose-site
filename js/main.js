@@ -63,6 +63,26 @@
   if (dualityLeft) dualityLeft.textContent = (layerA && layerA.dataset.label) || "";
   if (dualityRight) dualityRight.textContent = (layerB && layerB.dataset.label) || "";
 
+  // The can's own size/position (.hero-can in styles.css) is derived from
+  // --hero-nav-h and --hero-tagline-block, so it always clears the real nav
+  // and the real tagline — not a guessed nav height, which drifts a few
+  // pixels depending on font metrics and breaks the "~24px breathing room"
+  // requirement. Measured from the actual rendered boxes instead, and
+  // re-measured on resize and once web fonts finish loading (which can
+  // nudge the nav's height after the initial layout).
+  var navEl = document.getElementById("nav");
+  function setHeroVars() {
+    if (!navEl || !heroDuality) return;
+    var navH = navEl.getBoundingClientRect().height;
+    var taglineBlock = window.innerHeight - heroDuality.getBoundingClientRect().top;
+    var root = document.documentElement.style;
+    root.setProperty("--hero-nav-h", navH + "px");
+    root.setProperty("--hero-tagline-block", taglineBlock + "px");
+  }
+  setHeroVars();
+  window.addEventListener("resize", setHeroVars);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeroVars);
+
   function onHeroScroll() {
     if (!heroPin) return;
     var rect = heroPin.getBoundingClientRect();
